@@ -182,7 +182,7 @@ code {
   }
 }
 
-// The header: links on the left, the theme button on the right.
+// The header: the links centered, the theme button on the right.
 .top-bar {
   position: sticky;
   top: 0;
@@ -201,14 +201,19 @@ code {
   .wrapper {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     min-height: 3.5rem;
     max-width: none; // the full width of the window, not of the text column
   }
 
-  // The theme's clearfix would count as an item and pull the links away from the edge.
-  .wrapper::after {
-    content: none;
+  // Out of the row, so the links stay centered.
+  .theme-toggle {
+    position: absolute;
+    right: 30px;
+
+    @include media-query($on-palm) {
+      right: 15px;
+    }
   }
 
   .top-links {
@@ -223,6 +228,10 @@ code {
       &:hover {
         color: var(--accent);
       }
+    }
+
+    a[aria-current="page"] {
+      color: var(--accent);
     }
   }
 }
