@@ -449,6 +449,13 @@ table td {
   }
 }
 
+.backlink-icon {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.1em;
+}
+
 // The references at the end of a post.
 .footnotes {
   color: var(--muted);

@@ -10,7 +10,13 @@ layout: default
   <p class="byline">{{ page.date | date: "%b %-d, %Y" }}</p>
 
   <div class="post-content">
-    {{ content }}
+    {% comment %}
+      The arrow character of a reference's back link shows as an emoji on some phones, so each
+      back link draws the arrow as an SVG instead.
+    {% endcomment %}
+    {% capture plain %}role="doc-backlink">&#8617;{% endcapture %}
+    {% capture drawn %}role="doc-backlink" aria-label="Back to the text"><svg class="backlink-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20v-7a4 4 0 0 0-4-4H4"/><path d="m9 14-5-5 5-5"/></svg>{% endcapture %}
+    {{ content | replace: plain, drawn }}
   </div>
 </article>
 
