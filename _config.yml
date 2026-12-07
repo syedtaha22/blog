@@ -1,0 +1,6 @@
+title: Syed Taha
+url: https://syedtaha22.github.io
+baseurl: /blog
+theme: minima
+permalink: /:title/
+plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap]
