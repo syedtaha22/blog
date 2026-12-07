@@ -467,3 +467,27 @@ table td {
     overflow-wrap: anywhere; // long addresses wrap instead of widening the page
   }
 }
+
+// A table wider than the column scrolls inside itself, instead of stretching the page.
+.post-content table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  overflow-x: auto;
+}
+
+// Cells keep one line on a phone, so a wide table scrolls rather than squeezing its columns.
+@media (max-width: 600px) {
+  .post-content table th,
+  .post-content table td {
+    padding: 0.4rem 0.7rem;
+    white-space: nowrap;
+  }
+}
+
+// A long run of inline code wraps instead of stretching the page.
+.post-content :not(pre) > code {
+  overflow-wrap: anywhere;
+}
