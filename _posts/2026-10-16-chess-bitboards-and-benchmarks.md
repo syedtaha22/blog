@@ -18,7 +18,7 @@ The old engine needed 24 seconds to choose a move at depth 3. The new one reache
 Between the two numbers sit a benchmark harness, multiple measured steps, a neural network trained on 38.7
 million positions, matches against Stockfish, a bot on Lichess, and a long list of ideas that did not work.
 
-You can play against it [here](/meridian/).
+You can play against it [here](https://lichess.org/@/ce_meridian).
 
 ## Priors
 
