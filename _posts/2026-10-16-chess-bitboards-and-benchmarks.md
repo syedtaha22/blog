@@ -1,3 +1,13 @@
+---
+layout: post
+category: Systems
+title: "Chess, Bitboards, and Benchmarks: From 24 Seconds to 11 Milliseconds"
+excerpt: "Two years after my first real software project, I measure how slow it was, rebuild it step by step, and test every idea against a harness: bitboards, search, a neural network trained on self-play and Leela's games, and Stockfish as the referee."
+---
+
+* TOC
+{:toc}
+
 In 2024, I wrote a chess engine for my OOP course and I was very proud of it. Recently, while updating
 my resume, I felt the urge to go back and admire my masterpiece. 
 
@@ -9,9 +19,6 @@ Between the two numbers sit a benchmark harness, multiple measured steps, a neur
 million positions, matches against Stockfish, a bot on Lichess, and a long list of ideas that did not work.
 
 You can play against it [here](/meridian/).
-
-* TOC
-{:toc}
 
 ## Priors
 

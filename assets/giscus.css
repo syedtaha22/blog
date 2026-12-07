@@ -9,10 +9,10 @@ main {
   --color-fg-default: #111111;
   --color-border-default: #e8e8e8;
   --color-border-muted: #e8e8e8;
-  --color-accent-fg: #2a7ae2;
-  --color-accent-emphasis: #2a7ae2;
-  --color-btn-primary-bg: #2a7ae2;
-  --color-btn-primary-hover-bg: #1f66c4;
-  --color-btn-primary-selected-bg: #1f66c4;
-  --color-btn-primary-disabled-bg: #9cc0ee;
+  --color-accent-fg: #e44c65;
+  --color-accent-emphasis: #e44c65;
+  --color-btn-primary-bg: #e44c65;
+  --color-btn-primary-hover-bg: #d23a54;
+  --color-btn-primary-selected-bg: #d23a54;
+  --color-btn-primary-disabled-bg: #f1a5b2;
 }

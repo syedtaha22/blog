@@ -1,4 +1,9 @@
-# RISC-V Development Environment Setup and Usage Guide
+---
+layout: post
+category: Systems
+title: "RISC-V Development Environment Setup and Usage Guide"
+excerpt: "A guide to setting up RISC-V development environment using WSL, installing the VeeR-ISS simulator, RISC-V GNU toolchain, and compiling/running RISC-V code with analysis tools."
+---
 
 * TOC
 {:toc}

@@ -1,13 +1,18 @@
-#  Winning Solution for the Enhanced Safe Driver Prediction Challenge :)
+---
+layout: post
+category: Machine Learning
+title: "Winning Solution for the Enhanced Safe Driver Prediction Challenge"
+excerpt: "1st place solution using a stacking ensemble of XGBoost, LightGBM, and CatBoost with targeted preprocessing and meta-learning to predict insurance claims. Achieved 0.64671 Private AUROC."
+---
+
+* TOC
+{:toc}
 
 This writeup describes my solution for the Enhanced Safe Driver Prediction Challenge on Kaggle. The goal was to predict whether a policyholder would file an insurance claim. My final solution landed me 1st place on the private leaderboard, with a Private AUROC of 0.64671 and Public AUROC of 0.64542.
 
 My approach centered on a stacking ensemble of gradient boosting models, combined with careful preprocessing, targeted feature engineering, and a lot of trial and error.
 
 ---
-
-* TOC
-{:toc}
 
 ## The Dataset
 

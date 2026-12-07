@@ -1,18 +1,118 @@
 ---
 ---
+// The theme reads this when it is imported.
+$base-font-family: "Instrument Sans", system-ui, sans-serif;
+
 @import "minima";
 
-// Wide screens: the contents move into the left margin and stay put. Narrow screens keep them
-// where the post places them.
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("{{ '/assets/fonts/InstrumentSans.woff2' | relative_url }}") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("{{ '/assets/fonts/IBMPlexMono-Regular.woff2' | relative_url }}") format("woff2");
+  font-display: swap;
+}
+
+// Every color is named once.
+:root {
+  --page: #ffffff;
+  --ink: #16202c;
+  --muted: #5a6677;
+  --line: #e3e8ef;
+  --tint: #f4f7fb;
+  --accent: #e44c65;
+
+  // Names that the diagrams read.
+  --ink-soft: var(--muted);
+  --card: var(--page);
+  --rule: var(--line);
+}
+
+// Dark. The accent is the same as in light.
+:root[data-theme="dark"] {
+  --page: #0d1117;
+  --ink: #f4f5f7;
+  --muted: rgba(244, 245, 247, 0.65);
+  --line: rgba(244, 245, 247, 0.14);
+  --tint: #151a21;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+}
+
+a,
+a:visited {
+  color: var(--accent);
+}
+
+// The theme's hover color is near black, which disappears on the dark page.
+a:hover,
+a:visited:hover {
+  color: var(--ink);
+}
+
+pre,
+code,
+.highlight,
+.highlighter-rouge .highlight {
+  background: var(--tint);
+  border-color: var(--line);
+}
+
+pre,
+code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.post-title {
+  font-weight: 700;
+}
+
+.post-summary {
+  font-size: 1.2rem;
+}
+
+// The date, between two rules.
+.byline {
+  margin: 2rem 0;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+// The heading of the list of contents.
+#markdown-toc::before {
+  content: "Contents";
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+// Wide screens: the contents sit right of the text, start level with it and stay in view.
+// Narrow screens show them at the top of the post.
 @media (min-width: 1300px) {
   #markdown-toc {
-    position: fixed;
-    top: 6rem;
-    left: calc(50% + 26rem);
+    box-sizing: border-box;
+    float: right;
+    position: sticky;
+    top: 4.5rem;
     width: 14rem;
-    max-height: calc(100vh - 8rem);
+    max-height: calc(100vh - 6rem);
     overflow-y: auto;
-    margin: 0;
+    margin: 0 -16rem 0 2rem;
+    padding: 0;
     list-style: none;
     font-size: 0.85rem;
     line-height: 1.4;
@@ -26,12 +126,10 @@
       margin-bottom: 0.35rem;
     }
 
-    a {
-      color: $grey-color-dark;
-
-      &:hover {
-        color: $brand-color;
-      }
+    code {
+      background: none;
+      border: 0;
+      padding: 0;
     }
   }
 }
@@ -39,4 +137,313 @@
 // Space between the end of a post and its comments.
 .giscus {
   margin-top: 3rem;
+}
+
+// The post list on the home page.
+.post-list > li {
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  h3 {
+    margin-bottom: 0.3rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .post-link {
+    color: var(--ink);
+    font-size: inherit; // the theme sizes the link apart from its heading
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+
+  .post-meta span:not(:last-child)::after {
+    content: "|";
+    margin: 0 0.6rem;
+    color: var(--line);
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+  }
+
+  .read-more {
+    margin-left: 0.3rem;
+    font-weight: 600;
+  }
+}
+
+// The header: links on the left, the theme button on the right.
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--page);
+
+  .top-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--accent);
+  }
+
+  .wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    max-width: none; // the full width of the window, not of the text column
+  }
+
+  // The theme's clearfix would count as an item and pull the links away from the edge.
+  .wrapper::after {
+    content: none;
+  }
+
+  .top-links {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+
+    a,
+    a:visited {
+      color: var(--ink);
+
+      &:hover {
+        color: var(--accent);
+      }
+    }
+  }
+}
+
+// A heading reached by a link stops below the header.
+.post-content [id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.theme-toggle {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--accent);
+  }
+
+  svg {
+    display: none;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
+:root[data-theme-setting="system"] .theme-toggle .icon-system,
+:root[data-theme-setting="light"] .theme-toggle .icon-light,
+:root[data-theme-setting="dark"] .theme-toggle .icon-dark {
+  display: block;
+}
+
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--page);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.26);
+  cursor: pointer;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  svg {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+}
+
+// Parts that the theme colors with fixed values.
+table {
+  color: var(--ink);
+}
+
+table th,
+table tr:nth-child(even) {
+  background: var(--tint);
+}
+
+.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1rem 0;
+}
+
+.post-meta,
+.footer-col-wrapper,
+blockquote {
+  color: var(--muted);
+}
+
+.site-footer,
+blockquote,
+hr,
+table,
+table th,
+table td {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] {
+  // Code colors that read on a dark ground.
+  .highlight {
+    .w,
+    .n,
+    .p {
+      color: var(--ink);
+    }
+
+    .c, .c1, .cm, .cs, .cp, .go, .gp {
+      color: #9aa5b5;
+    }
+
+    .k, .kc, .kd, .kn, .kp, .kr, .kt, .o, .ow {
+      color: #cbb2f5;
+    }
+
+    .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .si, .sx {
+      color: #a6d9ae;
+    }
+
+    .m, .mf, .mh, .mi, .mo, .il, .na, .no, .nv, .vc, .vg, .vi {
+      color: #ecc597;
+    }
+
+    .nb, .nc, .ne, .nf, .ni, .nn, .nt {
+      color: #9dbceb;
+    }
+
+    .err {
+      color: inherit;
+      background: none;
+    }
+  }
+}
+
+// Previous and next under the post list.
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+  font-size: 0.9rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  button {
+    padding: 0.4rem 1rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: var(--ink);
+      color: var(--page);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+}
+
+.post-list > li[hidden] {
+  display: none;
+}
+
+// The list heading stops below the header when a page button scrolls to it.
+.post-list-heading {
+  scroll-margin-top: 4.5rem;
+}
+
+// The top of the index: title, one line about the blog, links and a short accent rule.
+.home-header {
+  margin-top: 4.5rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+
+  h1 {
+    margin-bottom: 0.4rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin-bottom: 0.4rem;
+    color: var(--muted);
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    width: 6rem;
+    height: 2px;
+    margin: 1.4rem auto 0;
+    background: var(--accent);
+  }
+}
+
+.rss-subscribe {
+  text-align: center;
+}
+
+.site-footer {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+// The index is set a step smaller than a post, to fit more on a screen.
+.home {
+  font-size: 0.9rem;
+
+  .post-meta {
+    font-size: 0.8rem;
+  }
 }
