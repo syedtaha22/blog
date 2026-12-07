@@ -1,0 +1,42 @@
+---
+---
+@import "minima";
+
+// Wide screens: the contents move into the left margin and stay put. Narrow screens keep them
+// where the post places them.
+@media (min-width: 1300px) {
+  #markdown-toc {
+    position: fixed;
+    top: 6rem;
+    right: calc(50% + 26rem);
+    width: 14rem;
+    max-height: calc(100vh - 8rem);
+    overflow-y: auto;
+    margin: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    line-height: 1.4;
+
+    ul {
+      margin: 0.2rem 0 0.4rem 0.9rem;
+      list-style: none;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    a {
+      color: $grey-color-dark;
+
+      &:hover {
+        color: $brand-color;
+      }
+    }
+  }
+}
+
+// Space between the end of a post and its comments.
+.giscus {
+  margin-top: 3rem;
+}

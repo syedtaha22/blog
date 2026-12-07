@@ -1,5 +1,8 @@
 # RISC-V Development Environment Setup and Usage Guide
 
+* TOC
+{:toc}
+
 ## 1\. Windows Subsystem for Linux (WSL)
 
 To begin, ensure you have **Windows Subsystem for Linux (WSL)** installed on your Windows machine. WSL allows you to run a GNU/Linux environment directly on Windows, which is essential for this setup. For detailed installation instructions, including how to install Ubuntu on WSL, refer to the official Microsoft documentation: [Install Ubuntu on WSL](https://learn.microsoft.com/en-us/windows/wsl/).

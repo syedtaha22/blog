@@ -6,6 +6,9 @@ My approach centered on a stacking ensemble of gradient boosting models, combine
 
 ---
 
+* TOC
+{:toc}
+
 ## The Dataset
 
 The dataset had 296,209 records and 65 features, both numeric and categorical. One of the first challenges I noticed was the severe class imbalance: only about 5% of the records were positive cases. I also found that some features had a lot of missing values, like `ps_car_03_cat` (69% missing) and `ps_car_05_cat` (45% missing). Others like `ps_reg_03` and `ps_car_14` had smaller gaps but still needed attention.

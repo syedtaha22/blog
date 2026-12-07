@@ -10,6 +10,9 @@ million positions, matches against Stockfish, a bot on Lichess, and a long list 
 
 You can play against it [here](/meridian/).
 
+* TOC
+{:toc}
+
 ## Priors
 
 Before I can even begin to explain the series of terrible decisions I made back then, I think I should

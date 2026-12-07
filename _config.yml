@@ -3,4 +3,6 @@ url: https://syedtaha22.github.io
 baseurl: /blog
 theme: minima
 permalink: /:title/
+kramdown:
+  toc_levels: 2..3
 plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap]
