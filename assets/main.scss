@@ -100,18 +100,18 @@ code {
   font-weight: 700;
 }
 
-// Wide screens: the contents sit right of the text, start level with it and stay in view.
+// Wide screens: the contents sit left of the text, start level with it and stay in view.
 // Narrow screens show them at the top of the post.
 @media (min-width: 1300px) {
   #markdown-toc {
     box-sizing: border-box;
-    float: right;
+    float: left;
     position: sticky;
     top: 4.5rem;
     width: 14rem;
     max-height: calc(100vh - 6rem);
     overflow-y: auto;
-    margin: 0 -16rem 0 2rem;
+    margin: 0 2rem 0 -16rem;
     padding: 0;
     list-style: none;
     font-size: 0.85rem;
@@ -302,6 +302,7 @@ table tr:nth-child(even) {
 
 .diagram {
   display: block;
+  font-family: $base-font-family; // the files name a system font of their own
   width: 100%;
   height: auto;
   margin: 1rem 0;
@@ -445,5 +446,17 @@ table td {
 
   .post-meta {
     font-size: 0.8rem;
+  }
+}
+
+// The references at the end of a post.
+.footnotes {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+
+  li p {
+    margin-bottom: 0.3rem;
+    overflow-wrap: anywhere; // long addresses wrap instead of widening the page
   }
 }
